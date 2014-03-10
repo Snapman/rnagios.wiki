@@ -36,7 +36,7 @@ There are two types of NSCA passive checks: **Host** and **Service**.  Each type
       status.status = NscaHostStatus::OK
       status.message = 'Server is glowing angelically'
     rescue StandardError => e
-      status.status = NscaHostStatus::CRITICAL
+      status.status = NscaHostStatus::DOWN
       status.message = "Server is melting"
     end
     status
