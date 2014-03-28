@@ -25,3 +25,7 @@ There are two types of NSCA passive checks: **Host** and **Service**.  Each type
       status.message = "Server is melting"
     end
     status
+
+- [Concepts](https://github.com/Snapman/rnagios/wiki/Concepts)
+- [Active Checks](https://github.com/Snapman/rnagios/wiki/Active-Checks)
+- [Plugins](https://github.com/Snapman/rnagios/wiki/Plugins)
