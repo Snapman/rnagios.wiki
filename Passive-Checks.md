@@ -1,0 +1,27 @@
+There are two types of NSCA passive checks: **Host** and **Service**.  Each type of check has a status associated with it in RNagios: **NscaHostStatus** and **NscaServiceStatus**.  When you get the results from your service check, you create either a **NscaHostStatus** or **NscaServiceStatus**, populate it with the status information, and then `echo` that status to the `send_nsca` program on your remote host.
+
+**NscaServiceStatus** is a subclass of **ActiveStatus**, which does not make sense from an object-oriented point of view (a passive status is a subclass of an active status?) but since the behavior of a passive service status is almost exactly the same as an active status, I break the OO rules with RNagios a bit.
+
+### Passive Host Check
+    status = NscaHostStatus.new
+    begin
+      # Perform service check here
+      status.status = NscaHostStatus::OK
+      status.message = 'Server is glowing angelically'
+    rescue StandardError => e
+      status.status = NscaHostStatus::DOWN
+      status.message = "Server is melting"
+    end
+    status
+
+### Passive Service Check
+    status = NscaServiceStatus.new
+    begin
+      # Perform service check here
+      status.status = ActiveStatus::OK
+      status.message = 'Server is glowing angelically'
+    rescue StandardError => e
+      status.status = ActiveStatus::CRITICAL
+      status.message = "Server is melting"
+    end
+    status
