@@ -11,3 +11,7 @@ When you run a plugin on the Nagios server, you are running an **active check**,
       status.message = "Server is melting"
     end
     status
+
+- [Concepts](https://github.com/Snapman/rnagios/wiki/Concepts)
+- [Passive Checks](https://github.com/Snapman/rnagios/wiki/Passive-Checks)
+- [Plugins](https://github.com/Snapman/rnagios/wiki/Plugins)
