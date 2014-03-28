@@ -1,6 +1,6 @@
-There are two types of NSCA passive checks: **Host** and **Service**.  Each type of check has a status associated with it in RNagios: **NscaHostStatus** and **NscaServiceStatus**.  When you get the results from your service check, you create either a **NscaHostStatus** or **NscaServiceStatus**, populate it with the status information, and then `echo` that status to the `send_nsca` program on your remote host.
+There are two types of NSCA passive checks: **Host** and **Service**.  Each type of check has a status associated with it in RNagios: `NscaHostStatus` and `NscaServiceStatus`.  When you get the results from your service check, you create either a `NscaHostStatus` or `NscaServiceStatus`, populate it with the status information, and then `echo` that status to the `send_nsca` program on your remote host.
 
-**NscaServiceStatus** is a subclass of **ActiveStatus**, which -- strictly speaking -- does not make sense from an object-oriented point of view (a passive status is a subclass of an active status?).  In practice, the behavior of a passive service status is exactly the same as an active status, so I made **NscaServiceStatus** a subclass of **ActiveStatus**.
+`NscaServiceStatus` is a subclass of `ActiveStatus`, which -- strictly speaking -- does not make sense from an object-oriented point of view (a passive status is a subclass of an active status?).  In practice -- as far as NSCA and Nagios are concerned -- the behavior of a passive service status is exactly the same as an active status, so I made `NscaServiceStatus` a subclass of `ActiveStatus`.
 
 ### Passive Host Check
     status = NscaHostStatus.new
