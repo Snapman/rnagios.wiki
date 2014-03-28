@@ -10,3 +10,4 @@ With that in mind, how do you create a Nagios plugin with this library?  A few c
 - [Active Checks](https://github.com/Snapman/rnagios/wiki/Active-Checks)
 - [Passive Checks](https://github.com/Snapman/rnagios/wiki/Passive-Checks)
 - [Plugins](https://github.com/Snapman/rnagios/wiki/Plugins)
+- [Configuration File](https://github.com/Snapman/rnagios/wiki/Configuration-File)
