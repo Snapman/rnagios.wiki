@@ -31,3 +31,4 @@ There are two types of NSCA passive checks: **Host** and **Service**.  Each type
 - [Passive Checks](https://github.com/Snapman/rnagios/wiki/Passive-Checks)
 - [Plugins](https://github.com/Snapman/rnagios/wiki/Plugins)
 - [Configuration File](https://github.com/Snapman/rnagios/wiki/Configuration-File)
+- [Command-Line Parameters](https://github.com/Snapman/rnagios/wiki/Command-Line-Parameters)
