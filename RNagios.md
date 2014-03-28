@@ -1,3 +1,5 @@
+[![Gem Version](https://badge.fury.io/rb/rnagios.png)](http://badge.fury.io/rb/rnagios)
+
 Welcome to my Nagios plugin gem for Ruby.
 
 I created this gem because I am setting up a complete Nagios monitoring infrastructure at work, and I wanted a library that would allow me to focus on how to monitor the service and not how the status output should be formatted to make Nagios happy.  The code in this gem is universal to all users of Nagios, and does not contain any proprietary monitoring code of any kind.  This gem is licensed under the [GPL v3](https://www.gnu.org/copyleft/gpl.html).
