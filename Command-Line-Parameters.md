@@ -10,7 +10,9 @@ Classic Nagios plugins are called on the command-line as follows:
 
     check_service -H host_to_check -w 15 -c 30
 
-You can use [OptionParser](http://www.ruby-doc.org/stdlib-2.1.1/libdoc/optparse/rdoc/OptionParser.html), the command-line option parser that is built into Ruby, but I recommend using [trollop](https://rubygems.org/gems/trollop) instead.  You just provide an option called `:host` and trollop will accept either `--host` or `-h` by default.  You can tell trollop to use a different default with `:short => '-H'`, hence making it look like a traditional Nagios plugin parameter.  Warning level can be specified as `:warning` (which defaults to `--warning` or `-w`) and critical level can be specified as `:critical` (which defaults to `--critical` or `-c`).  An example follows:
+You can use [OptionParser](http://www.ruby-doc.org/stdlib-2.1.1/libdoc/optparse/rdoc/OptionParser.html), the command-line option parser that is built into Ruby, but I recommend using [trollop](https://rubygems.org/gems/trollop) instead.  You just provide an option called `:host` and trollop will accept either `--host` or `-h` by default.  You can tell trollop to use a different default with `:short => '-H'`, hence making it look like a traditional Nagios plugin parameter.  Warning level can be specified as `:warning` (which defaults to `--warning` or `-w`) and critical level can be specified as `:critical` (which defaults to `--critical` or `-c`).
+
+For example:
 
     opts = Trollop::options do
       version "check_service.rb 1.0 (C) Roger A. Rubio"
