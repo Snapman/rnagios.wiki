@@ -19,6 +19,8 @@ An example of a configuration file is given below:
       - '</html>'
       ssl_ca_cert_file: myhost.com.crt
 
+This configuration file can be used to store parameters that apply to different hosts.  The `success_content` parameter in this example could be used to test for output that you expect to see.  Again, this example configuration file is not following a required format.  You can use any parameter names and values you require.  The configuration file is for your convenience, and its format is not dictated by **rnagios**.
+
 - [Concepts](https://github.com/Snapman/rnagios/wiki/Concepts)
 - [Active Checks](https://github.com/Snapman/rnagios/wiki/Active-Checks)
 - [Passive Checks](https://github.com/Snapman/rnagios/wiki/Passive-Checks)
