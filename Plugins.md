@@ -1,26 +1,33 @@
-To create a functioning Nagios plugin, simply subclass the `Plugin` class, and implement the `measure` method.
+To create a functioning Nagios plugin, simply subclass the `Plugin` class, and implement the `measure` method.  Plugins you create with RNagios should follow this format.
 
     require 'rnagios'
 
     class MyPlugin < Plugin
       def measure
-        # Include your status generating code here, and return an object
-        # of RNagios::Status
+        # <Perform check here>
+        # <return RNagios::Status>
       end
     end
 
-    # The name of this plugin (i.e. check_service) follows the Nagios convention of
-    # 'check_' as a prefix and a lowercase string for the service it checks
-    plugin = MyPlugin.new({:host => 'localhost', :name => 'check_service'})
+    # @host and @name are provided by RNagios as defaults.  It is
+    # up to you to provide specific values for these attributes
+    plugin = MyPlugin.new({:host => @host, :name => @name})
+
+    # Perform the custom check
     status = plugin.check
+
+    # Print the the message to standard out, where Nagios will be looking for
+    # output from this plugin
     $stdout.puts status.message
-    exit status.exit_code  # For UNIX/Linux scripts
 
-For the most part, all plugins you create with RNagios will follow this format.
+    # Output the exit code for UNIX/Linux scripts; Windows does not use this code
+    exit status.exit_code
 
-The `measure` method is where you put your logic to actually check the service or host.  The `measure` method is the only part of the plugin that you must implement.  However, you may want to provide an `initialize` method to setup other variables that are important to your specific needs.  For example, at my place of employment I wrote a Nagios plugin that checks an internal application via an external website.  I needed to handle HTTP connections as well as the cookies that are provided to my plugin as well.  So I added an attribute to my custom plugin called `jar`, and I wrote an `initialize` method that assigns a cookie jar to `jar` using [http-cookie](https://github.com/sparklemotion/http-cookie).  The rest of the `Plugin` parameters are used as is, and only my custom `measure` method requires access to the cookie jar.
+The `measure` method is where you put code that actually performs the check.  The `measure` method is the only part of the plugin that you must implement.  However, if you have required attributes that need to be set up before the plugin check is run, you may want to provide an `initialize` method to set them up.  For example, I created a custom Nagios plugin that checks an internal web application via an external website.  The plugin needed to log into a web server and test for expected output.  So to handle cookies provided by the login process, I added an attribute to the plugin called `jar`, and the `initialize` method populates `jar` with a cookie jar built by the [http-cookie](https://github.com/sparklemotion/http-cookie) gem.
 
-`status = plugin.check` is where your custom `measure` method will be called.  The rest of the code is intended for a UNIX/Linux check script, because Nagios will expect that such a script will return the correct exit code for UNIX/Linux.  RNagios sets the UNIX/Linux exit code accordingly; you only need concern yourself with explicitly returning it at the end of your script.
+Nagios doesn't really care what you name your custom plugin script file, but the convention is to name it with a prefix of 'check_' and then the lowercase name of the service you are checking.  In this case, the plugin's name would be:
+
+     check_myplugin.rb
 
 - [Concepts](https://github.com/Snapman/rnagios/wiki/Concepts)
 - [Active Checks](https://github.com/Snapman/rnagios/wiki/Active-Checks)
