@@ -1,6 +1,6 @@
 In order to create a Nagios plugin that can check specific hosts and have specific criteria for those checks, it helps to have a configuration file that contains host-specific values.  It also allows you to simplify the configuration of the Nagios server (otherwise the command for your new plugin may need to include significant command-line parameters to check the status of a complex service).
 
-RNagios plugins can be given a **configuration file** to load before the `measure` method is called.  The file must be a **YAML** file, but it does not require any particular structure (other that what **YAML** requires).  Since the configuration file is for your convenience, you can store whatever data you will need for your `measure` method (or you can choose not to use the configuration file at all).  The configuration file is loaded _before_ `measure` is called.
+RNagios plugins can be given an optional **configuration file** to load before the `measure` method is called.  The file must be a **YAML** file, but it does not require any particular structure (other that what **YAML** requires).
 
 An example of a configuration file is given below:
 
