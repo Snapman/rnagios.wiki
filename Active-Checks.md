@@ -14,7 +14,7 @@ When you run a plugin on the Nagios server, you are running an **active check**,
     end
     status
 
-Your code should return the `status` object, which RNagios will process into the correct format for Nagios.
+Your code should return the `status` object, which RNagios will process into the correct format for reporting to Nagios.
 
 Next: [Passive Checks](https://github.com/Snapman/rnagios/wiki/Passive-Checks)
 
