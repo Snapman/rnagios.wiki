@@ -21,6 +21,19 @@ An example of a configuration file is given below:
 
 This configuration file can be used to store parameters that apply to different hosts.  The `success_content` parameter in this example could be used to test for output that you expect to see.  Again, this example configuration file is not following a required format.  You can use any parameter names and values you require.
 
+Configuration files are provided to the RNagios plugin code by parameter:
+
+    plugin = GenericServicePlugin.new({ :config_file => "#{File.expand_path File.dirname(__FILE__)}/check_service.yml",
+      :host => opts[:host],
+      :name => 'check_generic_service',
+      :use_ssl => true,
+      :verify_ssl => true
+    })
+
+    status = plugin.check
+
+Command-line parameters are covered in the next section.
+
 Next: [Command-Line Parameters](https://github.com/Snapman/rnagios/wiki/Command-Line-Parameters)
 
 Previous: [Plugins](https://github.com/Snapman/rnagios/wiki/Plugins)
