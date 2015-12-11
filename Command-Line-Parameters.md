@@ -29,7 +29,7 @@ For example:
       opt :critical, "Critical level (read timeout in seconds)", :default => 8
     end
 
-trollop will default the `:warning` and ':critical` options to `-w` and `-c` respectively when this code is run.  You then call your custom `Plugin` class with those options:
+trollop will default the `:warning` and `:critical` options to `-w` and `-c` respectively when this code is run.  You then call your custom `Plugin` class with those options:
 
     plugin = GenericServicePlugin.new({ :config_file => "#{File.expand_path File.dirname(__FILE__)}/check_service.yml",
       :host => opts[:host],
