@@ -1,4 +1,4 @@
-Here is a skeleton of a complete Nagios plugin built with RNagios and the trollop gem.  Just fill in the blanks with the code you need to check your host or service.
+Here is a skeleton of a complete Nagios plugin built with RNagios and the [trollop](https://rubygems.org/gems/trollop) gem.  Just fill in the blanks with the code you need to check your host or service.
 
 This code is one monolithic piece of code to illustrate how to make a quick Nagios plugin.  You can break out the class definition and command-line portion into separate files if you so desire.
 
