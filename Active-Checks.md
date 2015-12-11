@@ -3,7 +3,9 @@ When you run a plugin on the Nagios server, you are running an **active check**,
 ### Active Check
     status = ActiveStatus.new
     begin
+      # ...
       # Perform service check here
+      # ...
       status.status = ActiveStatus::OK
       status.message = 'Server is glowing angelically'
     rescue StandardError => e
