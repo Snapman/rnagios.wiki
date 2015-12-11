@@ -1,4 +1,4 @@
-RNagios has a class called `Plugin` to create a full plugin for Nagios.
+RNagios has a class called `Plugin` that is used to create plugins for Nagios.
 
 Nagios plugins are required to accept command-line parameters in order to customize the service check.  RNagios does not assist in the gathering of command-line parameters.  (We recommend the excellent [trollop](https://rubygems.org/gems/trollop) gem to help with that.)  In any case, Nagios plugins usually need to accept `-H` for the hostname to check along with `-w` and `-c` to indicate warning level and critical level respectively.
 
