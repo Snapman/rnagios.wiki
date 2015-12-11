@@ -29,7 +29,7 @@ For example:
       opt :critical, "Critical level (read timeout in seconds)", :default => 8
     end
 
-When this code is run, trollop will recognize the `:warning` option as either `--warning` or `-w`, and the `:critical` option as `--critical` or `-c`.  Setting the default on `:host` to `-H` makes trollop respond to standard Nagios command-line parameters.
+When this code is run, trollop will recognize the `:warning` option as either `--warning` or `-w`, and the `:critical` option as `--critical` or `-c`.  Setting the default on `:host` to `-H` makes your script respond to standard Nagios command-line parameters.
 
 You then call your custom `Plugin` class with those options:
 
