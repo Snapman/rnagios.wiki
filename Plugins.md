@@ -4,7 +4,9 @@ To create a functioning Nagios plugin, simply subclass the `Plugin` class, and i
 
     class MyPlugin < Plugin
       def measure
+        # ...
         # <Perform check here>
+        # ...
         # <return RNagios::Status>
       end
     end
