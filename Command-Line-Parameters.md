@@ -1,3 +1,5 @@
+RNagios has a class called `Plugin` to create a full plugin for Nagios.
+
 Nagios plugins are required to accept command-line parameters in order to customize the service check.  RNagios does not assist in the gathering of command-line parameters.  (We recommend the excellent [trollop](https://rubygems.org/gems/trollop) gem to help with that.)  In any case, Nagios plugins usually need to accept `-H` for the hostname to check along with `-w` and `-c` to indicate warning level and critical level respectively.
 
 Warning levels and critical levels are subjective; only you as the developer can determine if they should be used in your service check or not.  How you accept these parameters on the command-line is up to you, but `Plugin` will expect the following when constructed:
@@ -44,11 +46,6 @@ You then call your custom `Plugin` class with those options:
 
 `plugin.check` then runs your `measure` method, keeping time and then formatting the output for you.
 
-`Plugin` will measure the time it takes to run its `check` method.  `check` is just a wrapper around `measure`.  If the time it takes to run `check` exceeds the limits set by `-w` and/or `-c`, and the status you return from `measure` is not already set to something like `WARNING` or `CRITICAL`, then `Plugin` will set the status level to the corresponding `WARNING` or `CRITICAL` level, and add check time information to your status message.  Only `:host`, `:w`, and `:c` get special treatment in `Plugin`.  You can use other command-line parameters as you see fit, and `Plugin` will not touch them.
+`Plugin` will measure the time it takes to run its `check` method.  `check` is just a wrapper around `measure`.  If the time it takes to run `check` exceeds the limits set by `-w` and/or `-c`, and the status you return from `measure` is not already set to something like `WARNING` or `CRITICAL`, then `Plugin` will set the status level to the corresponding `WARNING` or `CRITICAL` level, and add check time information to your status message.  Only `:host`, `:w`, and `:c` get special treatment in `Plugin`.  You can use other command-line parameters as you see fit, and `Plugin` will pass them through to the `measure` method.
 
-- [Concepts](https://github.com/Snapman/rnagios/wiki/Concepts)
-- [Active Checks](https://github.com/Snapman/rnagios/wiki/Active-Checks)
-- [Passive Checks](https://github.com/Snapman/rnagios/wiki/Passive-Checks)
-- [Plugins](https://github.com/Snapman/rnagios/wiki/Plugins)
-- [Configuration File](https://github.com/Snapman/rnagios/wiki/Configuration-File)
-- [Command-Line Parameters](https://github.com/Snapman/rnagios/wiki/Command-Line-Parameters)
+Previous: [Configuration File](https://github.com/Snapman/rnagios/wiki/Configuration-File)
