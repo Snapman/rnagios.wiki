@@ -46,6 +46,6 @@ You then call your custom `Plugin` class with those options:
 
 `Plugin` will measure the time it takes to run its `check` method.  `check` is just a wrapper around `measure`.  If the time it takes to run `check` exceeds the limits set by `-w` and/or `-c`, and the status you return from `measure` is not already set to something like `WARNING` or `CRITICAL`, then `Plugin` will set the status level to the corresponding `WARNING` or `CRITICAL` level, and add check time information to your status message.  Only `:host`, `:w`, and `:c` get special treatment in `Plugin`.  You can use other command-line parameters as you see fit, and `Plugin` will pass them through to the `measure` method.
 
-Previous: [Configuration File](https://github.com/Snapman/rnagios/wiki/Configuration-File)
-
 Next: [Putting It All Together](https://github.com/Snapman/rnagios/wiki/Putting-It-All-Together)
+
+Previous: [Configuration File](https://github.com/Snapman/rnagios/wiki/Configuration-File)
