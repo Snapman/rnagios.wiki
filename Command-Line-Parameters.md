@@ -10,7 +10,7 @@ Classic Nagios plugins are called on the command-line as follows:
 
     check_service -H host_to_check -w 15 -c 30
 
-You can use [OptionParser](http://www.ruby-doc.org/stdlib-2.1.1/libdoc/optparse/rdoc/OptionParser.html), the command-line option parser that is built into Ruby, but I recommend using [trollop](https://rubygems.org/gems/trollop) instead.  You just provide an option called `:host` and trollop will accept either `--host` or `-h` by default.  You can tell trollop to use a different default with `:short => '-H'`, hence making it look like a traditional Nagios plugin parameter.  Warning level can be specified as `:warning` (which defaults to `--warning` or `-w`) and critical level can be specified as `:critical` (which defaults to `--critical` or `-c`).
+You can use [OptionParser](http://www.ruby-doc.org/stdlib-2.1.1/libdoc/optparse/rdoc/OptionParser.html), the command-line option parser that is built into Ruby, but I recommend using [trollop](https://rubygems.org/gems/trollop) instead.  You just provide an option called `:host` and trollop will accept either `--host` or `-h` by default.  You can tell trollop to use a different default with `:short => '-H'`, hence making it look like a traditional Nagios plugin parameter.  Warning level can be specified as `:warning` and critical level can be specified as `:critical`.
 
 For example:
 
@@ -29,7 +29,9 @@ For example:
       opt :critical, "Critical level (read timeout in seconds)", :default => 8
     end
 
-trollop will default the `:warning` and `:critical` options to `-w` and `-c` respectively when this code is run.  You then call your custom `Plugin` class with those options:
+When this code is run, trollop will recognize the `:warning` option as either `--warning` or `-w`, and the `:critical` option as `--critical` or `-c`.  Setting the default on `:host` to `-H` makes trollop respond to standard Nagios command-line parameters.
+
+You then call your custom `Plugin` class with those options:
 
     plugin = GenericServicePlugin.new({ :config_file => "#{File.expand_path File.dirname(__FILE__)}/check_service.yml",
       :host => opts[:host],
