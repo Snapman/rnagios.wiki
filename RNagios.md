@@ -12,9 +12,4 @@ This gem is all about handling the formatting of a Nagios plugin check so that y
 
 With that in mind, how do you create a Nagios plugin with this gem?  A few concepts are in order before we show you how to create Nagios plugins.
 
-- [Concepts](https://github.com/Snapman/rnagios/wiki/Concepts)
-- [Active Checks](https://github.com/Snapman/rnagios/wiki/Active-Checks)
-- [Passive Checks](https://github.com/Snapman/rnagios/wiki/Passive-Checks)
-- [Plugins](https://github.com/Snapman/rnagios/wiki/Plugins)
-- [Configuration File](https://github.com/Snapman/rnagios/wiki/Configuration-File)
-- [Command-Line Parameters](https://github.com/Snapman/rnagios/wiki/Command-Line-Parameters)
+Next: [Concepts](https://github.com/Snapman/rnagios/wiki/Concepts)
