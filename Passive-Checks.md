@@ -30,9 +30,6 @@ Each type of check has an object associated with it in RNagios: `NscaHostStatus`
     end
     status
 
-- [Concepts](https://github.com/Snapman/rnagios/wiki/Concepts)
-- [Active Checks](https://github.com/Snapman/rnagios/wiki/Active-Checks)
-- [Passive Checks](https://github.com/Snapman/rnagios/wiki/Passive-Checks)
-- [Plugins](https://github.com/Snapman/rnagios/wiki/Plugins)
-- [Configuration File](https://github.com/Snapman/rnagios/wiki/Configuration-File)
-- [Command-Line Parameters](https://github.com/Snapman/rnagios/wiki/Command-Line-Parameters)
+Next: [Plugins](https://github.com/Snapman/rnagios/wiki/Plugins)
+
+Previous: [Active Checks](https://github.com/Snapman/rnagios/wiki/Active-Checks)
