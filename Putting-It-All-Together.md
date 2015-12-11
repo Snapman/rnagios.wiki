@@ -41,6 +41,7 @@ This code is one monolithic piece of code to illustrate how to make a quick Nagi
           status.status = ActiveStatus::CRITICAL
           status.message = 'Error occurred while trying to check host'
         end
+
         status
       end # End of measure
 
