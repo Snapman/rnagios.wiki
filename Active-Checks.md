@@ -14,9 +14,6 @@ When you run a plugin on the Nagios server, you are running an **active check**,
     end
     status
 
-- [Concepts](https://github.com/Snapman/rnagios/wiki/Concepts)
-- [Active Checks](https://github.com/Snapman/rnagios/wiki/Active-Checks)
-- [Passive Checks](https://github.com/Snapman/rnagios/wiki/Passive-Checks)
-- [Plugins](https://github.com/Snapman/rnagios/wiki/Plugins)
-- [Configuration File](https://github.com/Snapman/rnagios/wiki/Configuration-File)
-- [Command-Line Parameters](https://github.com/Snapman/rnagios/wiki/Command-Line-Parameters)
+Next: [Passive Checks](https://github.com/Snapman/rnagios/wiki/Passive-Checks)
+
+Previous: [Concepts](https://github.com/Snapman/rnagios/wiki/Concepts)
