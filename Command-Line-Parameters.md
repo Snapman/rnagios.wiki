@@ -31,7 +31,7 @@ For example:
 
 When this code is run, trollop will recognize the `:warning` option as either `--warning` or `-w`, and the `:critical` option as `--critical` or `-c`.  Setting the short version of `--host` to `-H` makes your script respond to standard Nagios command-line parameters.
 
-You then call your custom `Plugin` class with those options:
+You then call your custom `Plugin` class with the values of those options:
 
     plugin = GenericServicePlugin.new({ :config_file => "#{File.expand_path File.dirname(__FILE__)}/check_service.yml",
       :host => opts[:host],
