@@ -26,6 +26,9 @@ Please note that `NscaServiceStatus` is a _subclass_ of `ActiveStatus`.  Strictl
       # ...
       # Perform service check here
       # ...
+
+      # We use ActiveStatus::OK as a return status because NscaServiceStatus
+      # is a subclass of ActiveStatus
       status.status = ActiveStatus::OK
       status.message = 'Server is glowing angelically'
     rescue StandardError => e
