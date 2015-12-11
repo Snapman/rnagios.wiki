@@ -74,3 +74,5 @@ This code is one monolithic piece of code to illustrate how to make a quick Nagi
     status = plugin.check
     $stdout.puts status.message
     exit status.exit_code
+
+Previous: [Command-Line Parameters](https://github.com/Snapman/rnagios/wiki/Command-Line-Parameters)
