@@ -3,3 +3,5 @@ Nagios uses **active checks** and **passive checks** to do its work.  **Active c
 There is a Nagios add-on called [NRDP](http://exchange.nagios.org/directory/Addons/Passive-Checks/NRDP--2D-Nagios-Remote-Data-Processor/details) which aims to replace NSCA; RNagios does not currently work with it.  If there is enough interest (or I have to eventually deal with it myself), I might add NRDP support into RNagios.
 
 Next: [Active Checks](https://github.com/Snapman/rnagios/wiki/Active-Checks)
+
+Previous: [RNagios](https://github.com/Snapman/rnagios/wiki/RNagios)
